@@ -237,6 +237,13 @@ footer .logo-mini{width:70px;margin:0 auto 10px;opacity:.85}
   .hero-card::after{inset:5px;border-radius:19px}
 }
 @media (min-width:900px){
+  /* "hai un'idea dolce?": fascia rosa a tutta larghezza, testo sempre centrato */
+  .contact{
+    max-width:none;width:100vw;margin-left:calc(50% - 50vw);border-radius:0;
+    padding:72px max(26px, calc(50vw - 310px)) 66px;
+  }
+  .contact::before{width:220px;height:220px;top:-90px;left:6vw}
+  .contact::after{width:170px;height:170px;bottom:-70px;right:7vw}
   /* su schermi larghi il logo va a sinistra per lasciare libera la torta */
   header.hero.has-photo{align-items:flex-start;justify-content:center;padding-left:6vw}
   header.hero.has-photo .hero-card{margin-top:0}
