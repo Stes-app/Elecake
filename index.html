@@ -153,22 +153,28 @@ header.hero.has-photo .hero-caption{text-shadow:0 2px 16px rgba(0,0,0,.35)}
 .section-title h2{
   font-family:var(--serif);font-weight:600;font-size:clamp(2rem,6vw,2.8rem);margin:0;letter-spacing:.01em;
 }
+/* "Le Torte": stesso font di "le mie creazioni", colore scuro */
+#torte .section-title h2{
+  font-family:var(--script);font-weight:600;font-size:clamp(3rem,10vw,4.2rem);line-height:1;
+  letter-spacing:0;color:var(--ink);margin-top:2px;
+}
 
 /* Galleria */
 .gallery{
-  display:grid;gap:26px;margin-top:40px;
-  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  display:grid;gap:32px;margin-top:44px;
+  grid-template-columns:repeat(3,1fr);          /* computer: 3 per riga */
 }
+@media (max-width:900px){ .gallery{grid-template-columns:repeat(2,1fr);gap:22px} } /* tablet */
 .cake{
   background:#fff;border-radius:var(--radius);overflow:hidden;cursor:zoom-in;
   border:1px solid #f3e6e9;transition:transform .35s ease,box-shadow .35s ease;
 }
 .cake:hover{transform:translateY(-4px);box-shadow:0 16px 34px -20px rgba(78,35,28,.4)}
-.cake .ph{aspect-ratio:1/1;background:var(--accent-2);overflow:hidden}
+.cake .ph{aspect-ratio:4/5;background:var(--accent-2);overflow:hidden}
 .cake img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .cake:hover img{transform:scale(1.04)}
-.cake .txt{padding:16px 18px 20px;text-align:center}
-.cake h3{font-family:var(--serif);font-weight:600;font-size:1.35rem;margin:0}
+.cake .txt{padding:18px 20px 22px;text-align:center}
+.cake h3{font-family:var(--serif);font-weight:600;font-size:1.5rem;margin:0}
 .cake p{margin:4px 0 0;color:var(--muted);font-size:.93rem}
 .empty{text-align:center;color:var(--muted);font-style:italic;margin-top:30px}
 
@@ -225,10 +231,8 @@ footer .logo-mini{width:70px;margin:0 auto 10px;opacity:.85}
 
 @media (max-width:560px){
   .section{padding-top:54px;padding-bottom:54px}
-  .gallery{grid-template-columns:1fr 1fr;gap:14px}
-  .cake .txt{padding:10px 10px 14px}
-  .cake h3{font-size:1.1rem}
-  .cake p{font-size:.8rem}
+  .gallery{grid-template-columns:1fr;gap:26px}   /* telefono: 1 per riga */
+  .cake h3{font-size:1.45rem}
   .hero-card{padding:14px 18px 8px;border-radius:24px}
   .hero-card::after{inset:5px;border-radius:19px}
 }
