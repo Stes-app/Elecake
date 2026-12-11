@@ -83,43 +83,65 @@ main,header,footer{position:relative;z-index:1}
 
 header.hero{
   position:relative;overflow:hidden;
-  text-align:center;padding-top:48px;padding-bottom:30px;
-  min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  height:100vh;height:100svh;min-height:520px;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:calc(22px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));
+  background:var(--accent-2);text-align:center;
 }
+/* foto della torta del mese a tutto schermo */
+.hero-bg{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
+  z-index:0;animation:heroZoom 14s ease-out both;
+}
+@keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+body.intro-active .hero-bg{animation-play-state:paused}
+.hero-shade{ /* sfumatura scura in basso per leggere la didascalia */
+  position:absolute;inset:auto 0 0 0;height:42%;z-index:0;pointer-events:none;
+  background:linear-gradient(to top,rgba(40,16,12,.62),rgba(40,16,12,0));
+}
+header.hero:not(.has-photo) .hero-shade{display:none}
+header.hero.has-photo .blob,header.hero.has-photo .gold-line{display:none}
+
+/* riquadro "vetro smerigliato" che tiene il logo sempre leggibile */
+.hero-card{
+  position:relative;z-index:2;margin-top:clamp(6px,3vh,40px);
+  padding:18px 26px 10px;border-radius:30px;
+  background:rgba(255,255,255,.78);
+  -webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);
+  box-shadow:0 18px 40px -20px rgba(40,16,12,.45);
+  border:1px solid rgba(255,255,255,.7);
+}
+.hero-card::after{ /* filo oro decorativo */
+  content:"";position:absolute;inset:7px;border-radius:24px;pointer-events:none;
+  border:1px solid var(--accent-3);opacity:.55;
+}
+header.hero:not(.has-photo) .hero-card{background:rgba(255,255,255,.6)}
 .hero-logo{
-  position:relative;z-index:1;width:min(80vw,440px);margin:0 auto;opacity:1;transition:opacity .4s ease;
+  position:relative;z-index:1;width:min(62vw,330px);margin:0 auto;opacity:1;transition:opacity .4s ease;
 }
 body.intro-active .hero-logo{opacity:0}
 .logo-fallback{
-  font-family:var(--script);font-size:clamp(3.2rem,12vw,5.5rem);color:var(--accent);line-height:1;
+  font-family:var(--script);font-size:clamp(3.2rem,12vw,5.5rem);color:var(--ink);line-height:1;padding:10px 0;
 }
 .tagline{
-  font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,3.6vw,1.5rem);
-  color:var(--muted);margin:14px 0 0;
+  font-family:var(--serif);font-style:italic;font-size:clamp(1.05rem,3.4vw,1.35rem);
+  color:var(--muted);margin:4px 0 0;
 }
-
 /* Divisore "glassa" ondulato */
-.frosting{display:block;width:150px;height:18px;margin:26px auto;color:var(--accent)}
+.frosting{display:block;width:110px;height:16px;margin:6px auto 4px;color:var(--accent)}
+.contact .frosting{margin:14px auto 0}
 
-/* Torta in copertina */
-.feature{position:relative;z-index:1;width:min(84%,480px);margin:8px auto 0}
-.feature-img{
-  position:relative;aspect-ratio:4/5;border-radius:var(--radius);
-  background:var(--accent-2);box-shadow:0 18px 40px -22px rgba(78,35,28,.45);
+.hero-bottom{position:relative;z-index:2;color:var(--ink)}
+header.hero.has-photo .hero-bottom{color:#fff}
+.hero-caption{
+  font-family:var(--script);font-weight:600;font-size:clamp(2rem,7vw,3rem);line-height:1.1;margin:0;
 }
-.feature-img::before{ /* cornice sfalsata */
-  content:"";position:absolute;inset:12px -12px -12px 12px;z-index:-1;
-  border:1.5px solid var(--accent-3);border-radius:calc(var(--radius) + 4px);opacity:.7;
-}
-.feature-img img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius);cursor:zoom-in}
-.feature-caption{
-  font-family:var(--serif);font-size:1.35rem;margin-top:26px;
-}
+header.hero.has-photo .hero-caption{text-shadow:0 2px 16px rgba(0,0,0,.35)}
 .scroll-hint{
-  display:inline-block;margin-top:22px;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--muted);text-decoration:none;
+  display:inline-block;margin-top:12px;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;
+  color:inherit;opacity:.9;text-decoration:none;
 }
-.scroll-hint span{display:block;margin:6px auto 0;width:1px;height:28px;background:var(--accent);animation:drip 2s infinite}
+.scroll-hint span{display:block;margin:6px auto 0;width:1px;height:28px;background:currentColor;animation:drip 2s infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* Titoli sezione */
@@ -202,13 +224,16 @@ footer .logo-mini{width:70px;margin:0 auto 10px;opacity:.85}
 .reveal.in{opacity:1;transform:none}
 
 @media (max-width:560px){
-  header.hero{padding-top:36px}
   .section{padding-top:54px;padding-bottom:54px}
   .gallery{grid-template-columns:1fr 1fr;gap:14px}
   .cake .txt{padding:10px 10px 14px}
   .cake h3{font-size:1.1rem}
   .cake p{font-size:.8rem}
-  .feature-img::before{inset:9px -9px -9px 9px}
+  .hero-card{padding:14px 18px 8px;border-radius:24px}
+  .hero-card::after{inset:5px;border-radius:19px}
+}
+@media (min-width:900px){
+  .hero-logo{width:360px}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
@@ -225,23 +250,23 @@ footer .logo-mini{width:70px;margin:0 auto 10px;opacity:.85}
 
 <div class="sprinkles" id="sprinkles"></div>
 
-<header class="hero wrap">
+<header class="hero" id="hero">
   <svg class="blob b1" viewBox="0 0 200 200" aria-hidden="true"><path fill="currentColor" d="M44 -8c38-14 92-6 118 26 24 30 14 76-14 104-30 30-80 44-114 24C2 128-6 84 4 52 10 28 22 0 44-8z"/></svg>
   <svg class="gold-line" viewBox="0 0 200 120" fill="none" aria-hidden="true"><path d="M10 10c30 60 90 90 180 96" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M40 4c20 40 70 66 150 74" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".6"/></svg>
   <svg class="blob b2" viewBox="0 0 200 200" aria-hidden="true"><path fill="currentColor" d="M150 20c34 20 50 66 36 104-16 40-60 66-102 58C44 174 10 140 14 100 18 60 56 30 92 18c20-6 40-8 58 2z"/></svg>
-  <img class="hero-logo" id="hero-logo" src="logo.png" alt="Ele Cake">
-  <p class="tagline" id="tagline" hidden></p>
 
-  <svg class="frosting" viewBox="0 0 150 18" fill="none" aria-hidden="true">
-    <path d="M2 9c9-9 16-9 24 0s15 9 24 0 16-9 24 0 15 9 24 0 16-9 24 0 15 9 24 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-  </svg>
+  <img class="hero-bg" id="feature-img" alt="" hidden>
+  <div class="hero-shade"></div>
 
-  <figure class="feature">
-    <div class="feature-img"><img id="feature-img" alt="" hidden></div>
-    <figcaption class="feature-caption" id="feature-caption"></figcaption>
-  </figure>
+  <div class="hero-card">
+    <img class="hero-logo" id="hero-logo" src="logo.png" alt="Ele Cake">
+    <p class="tagline" id="tagline" hidden></p>
+  </div>
 
-  <a href="#torte" class="scroll-hint">Scopri le torte<span></span></a>
+  <div class="hero-bottom">
+    <p class="hero-caption" id="feature-caption"></p>
+    <a href="#torte" class="scroll-hint">Scopri le torte<span></span></a>
+  </div>
 </header>
 
 <main>
@@ -260,6 +285,7 @@ footer .logo-mini{width:70px;margin:0 auto 10px;opacity:.85}
         <small>hai un'idea dolce?</small>
         <h2>Per maggiori informazioni</h2>
       </div>
+      <svg class="frosting" viewBox="0 0 150 18" fill="none" aria-hidden="true"><path d="M2 9c9-9 16-9 24 0s15 9 24 0 16-9 24 0 15 9 24 0 16-9 24 0 15 9 24 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <p id="contact-text">Scrivimi su WhatsApp: raccontami l'occasione e insieme creiamo la torta perfetta.</p>
       <a class="btn-wa" id="btn-wa" href="#" target="_blank" rel="noopener" aria-disabled="true">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.93.95-3.48-.22-.36a9.43 9.43 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44a9.4 9.4 0 0 1 6.68 2.77 9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.45 9.44m8.04-17.48A11.3 11.3 0 0 0 12.05.7C5.78.7.68 5.8.68 12.06c0 2 .52 3.96 1.52 5.68L.58 23.3l5.7-1.5a11.3 11.3 0 0 0 5.76 1.47h.01c6.26 0 11.36-5.1 11.37-11.36 0-3.04-1.18-5.9-3.33-8.04"/></svg>
@@ -422,8 +448,8 @@ async function init(){
   if(cfg.torta_copertina){
     fi.src=imgURL(cfg.torta_copertina);
     fi.alt=cfg.titolo_copertina||"Torta in evidenza";
-    fi.hidden=false;
-    fi.onclick=()=>openLB(fi.src,cfg.titolo_copertina);
+    fi.onload=()=>{ fi.hidden=false; $("#hero").classList.add("has-photo"); };
+    fi.onerror=()=>fi.remove();
   }
   if(cfg.titolo_copertina) $("#feature-caption").textContent=cfg.titolo_copertina;
 
