@@ -233,7 +233,12 @@ footer .logo-mini{width:70px;margin:0 auto 10px;opacity:.85}
   .hero-card::after{inset:5px;border-radius:19px}
 }
 @media (min-width:900px){
-  .hero-logo{width:360px}
+  /* su schermi larghi il logo va a sinistra per lasciare libera la torta */
+  header.hero.has-photo{align-items:flex-start;justify-content:center;padding-left:6vw}
+  header.hero.has-photo .hero-card{margin-top:0}
+  header.hero.has-photo .hero-bottom{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom))}
+  header.hero.has-photo .hero-logo{width:300px}
+  .hero-logo{width:340px}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
@@ -353,6 +358,10 @@ async function loadTab(tab){
 /* Converte i link di Google Drive in link diretti all'immagine */
 function imgURL(u){
   if(!u) return "";
+  u=u.trim();
+  // GitHub: https://github.com/utente/repo/blob/ramo/percorso → link diretto al file
+  const gh=u.match(/^https?:\/\/github\.com\/([^\/]+)\/([^\/]+)\/(?:blob|raw)\/(.+?)(?:\?.*)?$/);
+  if(gh) return `https://raw.githubusercontent.com/${gh[1]}/${gh[2]}/${gh[3]}`;
   const m = u.match(/\/d\/([\w-]{20,})/) || u.match(/[?&]id=([\w-]{20,})/);
   if(/drive\.google\.com|docs\.google\.com/.test(u) && m) return `https://lh3.googleusercontent.com/d/${m[1]}=w1600`;
   return u;
@@ -446,6 +455,7 @@ async function init(){
 
   const fi=$("#feature-img");
   if(cfg.torta_copertina){
+    if(cfg.posizione_copertina) fi.style.objectPosition=cfg.posizione_copertina;
     fi.src=imgURL(cfg.torta_copertina);
     fi.alt=cfg.titolo_copertina||"Torta in evidenza";
     fi.onload=()=>{ fi.hidden=false; $("#hero").classList.add("has-photo"); };
