@@ -22,7 +22,6 @@
   --accent:    #e8a0a8;   /* rosa delle macchie del logo */
   --accent-2:  #fdf0f2;   /* rosa cipria (sfondo del logo) */
   --accent-3:  #d9b25f;   /* filo oro */
-  --intro-bg:  #f8e9ef;   /* sfondo della GIF */
   --wa:        #25d366;
   --radius:    22px;
   --maxw:      1100px;
@@ -38,44 +37,25 @@ body{
   font-family:var(--sans);font-weight:300;line-height:1.6;
   -webkit-font-smoothing:antialiased;overflow-x:hidden;
 }
-body.intro-lock{overflow:hidden}
+body{position:relative}
 img{max-width:100%;display:block}
 a{color:inherit}
 
-/* ---------- Sprinkles decorativi di sfondo ---------- */
-.sprinkles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.sprinkles i{
-  position:absolute;width:14px;height:4px;border-radius:4px;opacity:.55;
-  background:var(--c,var(--accent));transform:rotate(var(--r,20deg));
-}
-.sprinkles i.dot{width:6px;height:6px;border-radius:50%}
+/* ---------- Decorazioni di pasticceria sullo sfondo ---------- */
+#decor{position:absolute;left:0;top:0;width:100%;z-index:0;pointer-events:none;overflow:hidden}
+#decor svg{position:absolute;overflow:visible}
+.ln{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#decor .ink{color:var(--ink);opacity:.26}
+#decor .pink{color:#d9808c;opacity:.5}
+#decor .gold{color:var(--accent-3);opacity:.6}
+#decor .chip{color:var(--ink);opacity:.42}
+#decor i{position:absolute;border-radius:50%}           /* granelli di cacao / farina / zucchero */
+#decor b{position:absolute;width:13px;height:4px;border-radius:4px;opacity:.6} /* codette */
 .blob{position:absolute;pointer-events:none;z-index:0}
 .blob.b1{top:-90px;left:-120px;width:300px;color:var(--accent);opacity:.55}
 .blob.b2{bottom:-70px;right:-110px;width:260px;color:var(--accent);opacity:.4}
 .gold-line{position:absolute;pointer-events:none;z-index:0;top:-40px;right:-60px;width:260px;color:var(--accent-3);opacity:.8}
 @media (max-width:560px){.blob.b1{width:200px;top:-70px;left:-100px}.blob.b2{width:170px;right:-80px}.gold-line{width:170px;right:-50px}}
-
-/* ---------- INTRO (GIF) ---------- */
-#intro{
-  position:fixed;inset:0;z-index:100;background:var(--intro-bg);
-  display:flex;align-items:center;justify-content:center;
-  transition:opacity .7s ease, background-color .9s ease;
-}
-#intro.to-white{background:var(--bg)}
-#intro.fade{opacity:0;pointer-events:none}
-#intro img{
-  width:min(80vw,440px);height:auto;
-  transform-origin:top left;
-  transition:transform .9s cubic-bezier(.65,0,.35,1), opacity .5s ease;
-}
-#intro img.gone{opacity:0}
-#intro img{clip-path:inset(1% 0.5% 1% 0.5%)}
-#skip{
-  position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
-  background:none;border:1px solid var(--accent-2);color:var(--muted);
-  font:400 .8rem var(--sans);letter-spacing:.12em;text-transform:uppercase;
-  padding:.5em 1.4em;border-radius:99px;cursor:pointer;
-}
 
 /* ---------- Layout ---------- */
 main,header,footer{position:relative;z-index:1}
@@ -93,8 +73,8 @@ header.hero{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
   z-index:0;animation:heroZoom 14s ease-out both;
 }
+@keyframes cardIn{from{opacity:0;transform:translateY(-14px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
-body.intro-active .hero-bg{animation-play-state:paused}
 .hero-shade{ /* sfumatura scura in basso per leggere la didascalia */
   position:absolute;inset:auto 0 0 0;height:42%;z-index:0;pointer-events:none;
   background:linear-gradient(to top,rgba(40,16,12,.62),rgba(40,16,12,0));
@@ -104,7 +84,7 @@ header.hero.has-photo .blob,header.hero.has-photo .gold-line{display:none}
 
 /* riquadro "vetro smerigliato" che tiene il logo sempre leggibile */
 .hero-card{
-  position:relative;z-index:2;margin-top:clamp(6px,3vh,40px);
+  position:relative;z-index:2;animation:cardIn 1s .15s cubic-bezier(.2,.7,.2,1) both;margin-top:clamp(6px,3vh,40px);
   padding:18px 26px 10px;border-radius:30px;
   background:rgba(255,255,255,.78);
   -webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);
@@ -119,7 +99,6 @@ header.hero:not(.has-photo) .hero-card{background:rgba(255,255,255,.6)}
 .hero-logo{
   position:relative;z-index:1;width:min(62vw,330px);margin:0 auto;opacity:1;transition:opacity .4s ease;
 }
-body.intro-active .hero-logo{opacity:0}
 .logo-fallback{
   font-family:var(--script);font-size:clamp(3.2rem,12vw,5.5rem);color:var(--ink);line-height:1;padding:10px 0;
 }
@@ -256,15 +235,32 @@ footer .logo-mini{width:70px;margin:0 auto 10px;opacity:.85}
 }
 </style>
 </head>
-<body class="intro-lock intro-active">
+<body>
 
-<!-- ===== INTRO GIF ===== -->
-<div id="intro" aria-hidden="true">
-  <img id="intro-gif" alt="">
-  <button id="skip" type="button">Salta</button>
-</div>
+<div id="decor" aria-hidden="true"></div>
 
-<div class="sprinkles" id="sprinkles"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- fava di cacao -->
+    <symbol id="d-bean" viewBox="0 0 64 64"><g class="ln"><ellipse cx="32" cy="32" rx="14" ry="23"/><path d="M32 10c-7 13-7 31 0 44"/><path d="M22 22l5 2M20 30l6 1M21 38l6-1M24 46l4-2M40 20l3-2M43 28l2-1"/></g></symbol>
+    <!-- goccia di cioccolato (piena) -->
+    <symbol id="d-chip" viewBox="0 0 64 64"><path fill="currentColor" d="M32 8c3 9 17 22 17 33 0 9-8 14-17 14s-17-5-17-14C15 30 29 17 32 8z"/><path d="M24 40c1 4 4 7 8 7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".55"/></symbol>
+    <!-- zolletta di zucchero -->
+    <symbol id="d-cube" viewBox="0 0 64 64"><g class="ln"><path d="M32 10l20 10v24L32 54 12 44V20z"/><path d="M12 20l20 10 20-10M32 30v24"/></g><g fill="currentColor"><circle cx="22" cy="38" r="1"/><circle cx="25" cy="44" r="1"/><circle cx="20" cy="31" r="1"/><circle cx="40" cy="40" r="1"/><circle cx="44" cy="34" r="1"/><circle cx="31" cy="19" r="1"/><circle cx="37" cy="21" r="1"/><circle cx="26" cy="21" r="1"/></g></symbol>
+    <!-- frusta -->
+    <symbol id="d-whisk" viewBox="0 0 64 64"><g class="ln"><path d="M29 4h6v20h-6z"/><path d="M32 24c-14 8-15 30 0 36 15-6 14-28 0-36z"/><path d="M32 24c-7 9-7 28 0 36M32 24c7 9 7 28 0 36"/></g></symbol>
+    <!-- fragola -->
+    <symbol id="d-straw" viewBox="0 0 64 64"><g class="ln"><path d="M32 20c12-5 23 3 21 14-2 12-13 22-21 26-8-4-19-14-21-26-2-11 9-19 21-14z"/><path d="M32 20l-9-7M32 20l9-7M32 20V9M32 20l-13 0M32 20l13 0"/><path d="M24 30l1 2M32 29l0 2M40 30l-1 2M27 39l1 2M37 39l-1 2M32 48v2M22 36l1 1M42 36l-1 1"/></g></symbol>
+    <!-- ciliegie -->
+    <symbol id="d-cherry" viewBox="0 0 64 64"><g class="ln"><circle cx="21" cy="46" r="9"/><circle cx="43" cy="48" r="9"/><path d="M21 37c4-14 10-24 18-30M43 39C42 24 40 14 39 7M39 7c5-1 11 1 13 5-5 1-10 0-13-5z"/><path d="M17 43c1-2 3-3 5-3"/></g></symbol>
+    <!-- spiga di grano (farina) -->
+    <symbol id="d-wheat" viewBox="0 0 64 64"><g class="ln"><path d="M32 60V12"/><path d="M32 16c-6-2-8-8-6-12 5 2 7 7 6 12zM32 16c6-2 8-8 6-12-5 2-7 7-6 12z"/><path d="M32 27c-7-1-10-7-8-11 6 1 9 6 8 11zM32 27c7-1 10-7 8-11-6 1-9 6-8 11z"/><path d="M32 38c-7-1-10-7-8-11 6 1 9 6 8 11zM32 38c7-1 10-7 8-11-6 1-9 6-8 11z"/></g></symbol>
+    <!-- cupcake -->
+    <symbol id="d-cup" viewBox="0 0 64 64"><g class="ln"><path d="M17 34h30l-5 22H22z"/><path d="M25 34l2 22M32 34v22M39 34l-2 22"/><path d="M15 34c0-7 5-11 10-11 0-6 4-10 7-10s7 4 7 10c5 0 10 4 10 11"/><path d="M32 13c0-3 2-5 4-6"/></g></symbol>
+    <!-- baccello di vaniglia con fiore -->
+    <symbol id="d-vanilla" viewBox="0 0 64 64"><g class="ln"><path d="M8 54C22 40 38 24 56 10"/><path d="M11 57C25 43 41 27 58 13"/><path d="M20 20l4-8 4 8-8-3h8z"/><circle cx="24" cy="16" r="1.5"/></g></symbol>
+  </defs>
+</svg>
 
 <header class="hero" id="hero">
   <svg class="blob b1" viewBox="0 0 200 200" aria-hidden="true"><path fill="currentColor" d="M44 -8c38-14 92-6 118 26 24 30 14 76-14 104-30 30-80 44-114 24C2 128-6 84 4 52 10 28 22 0 44-8z"/></svg>
@@ -333,10 +329,7 @@ footer .logo-mini{width:70px;margin:0 auto 10px;opacity:.85}
 const CONFIG = {
   SHEET_ID:   "1JhU0rP4On4Rtc5NOg5UtiLsiXsFcWoI18q6v4qpaCVg",
   TAB_TORTE:  "Torte",
-  TAB_IMPOST: "Impostazioni",
-  INTRO_GIF:  "intro.gif",
-  INTRO_MS:   3100,      // durata della GIF (2,74 s) + breve pausa sul logo
-  INTRO_ONCE_PER_SESSION: false // true = intro solo alla prima visita della sessione
+  TAB_IMPOST: "Impostazioni"
 };
 
 /* ---------- Utility ---------- */
@@ -385,20 +378,91 @@ function waNumber(n){
   return d;
 }
 
-/* ---------- Sprinkles ---------- */
-(function(){
-  const box=$("#sprinkles"),cols=["var(--accent)","var(--accent-3)","#f2b8c4","#e9d3a8"];
-  const n = innerWidth<600 ? 10 : 18;
-  for(let i=0;i<n;i++){
-    const s=document.createElement("i");
-    if(Math.random()<.35) s.className="dot";
-    const side=Math.random()<.5;
-    s.style.left=(side? Math.random()*12 : 88+Math.random()*10)+"%";
-    s.style.top=(Math.random()*100)+"%";
-    s.style.setProperty("--c",cols[i%cols.length]);
-    s.style.setProperty("--r",(Math.random()*180|0)+"deg");
-    box.appendChild(s);
+/* ---------- Decorazioni di pasticceria ---------- */
+const Decor=(function(){
+  const layer=$("#decor");
+  const ITEMS=[ // [simbolo, classe colore, peso]
+    ["d-bean","ink",3],["d-chip","chip",4],["d-cube","ink",3],["d-whisk","ink",2],
+    ["d-straw","pink",3],["d-cherry","pink",2],["d-wheat","gold",2],["d-cup","ink",2],["d-vanilla","gold",2]
+  ];
+  const POOL=ITEMS.flatMap(([id,c,w])=>Array(w).fill([id,c]));
+  const DUST={cacao:"#6b3a2a",farina:"#d8c7ae",zucchero:"#e3c98a"};
+  const SPRINK=["#e8a0a8","#d9b25f","#f2b8c4","#8b4a3a","#e9d3a8"];
+  let lastW=0;
+
+  function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+  function svg(id,cls,x,y,size,rot){
+    const e=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    e.setAttribute("class",cls); e.setAttribute("width",size); e.setAttribute("height",size);
+    e.style.left=x+"px"; e.style.top=y+"px"; e.style.transform=`rotate(${rot}deg)`;
+    const u=document.createElementNS("http://www.w3.org/2000/svg","use");
+    u.setAttribute("href","#"+id); e.appendChild(u); return e;
   }
+  function dust(r,x,y,radius,color,n){ // spolverata: granelli concentrati al centro
+    const f=document.createDocumentFragment();
+    for(let i=0;i<n;i++){
+      const a=r()*Math.PI*2, d=Math.pow(r(),1.6)*radius, s=1+r()*2.6;
+      const g=document.createElement("i");
+      g.style.cssText=`left:${x+Math.cos(a)*d}px;top:${y+Math.sin(a)*d*.75}px;width:${s}px;height:${s}px;background:${color};opacity:${.25+r()*.45}`;
+      f.appendChild(g);
+    }
+    return f;
+  }
+
+  function draw(){
+    const W=document.documentElement.clientWidth;
+    lastW=W; layer.innerHTML=""; layer.style.height="0px";
+    const H=document.documentElement.scrollHeight;
+    layer.style.height=H+"px";
+    const r=rng(42);
+    const hero=$("#hero"), start=(hero?hero.offsetHeight:0)+30, end=H-40;
+    const mobile=W<600;
+    const content=Math.min(W-44,1100), gutter=Math.max(0,(W-content)/2);
+    const step=mobile?150:112;
+    const sizeMin=mobile?32:40, sizeMax=mobile?46:62;
+
+    for(let y=start; y<end; y+=step*(.75+r()*.5)){
+      for(const side of [0,1]){
+        if(r()<(mobile?.22:.08)) continue;
+        const size=sizeMin+r()*(sizeMax-sizeMin);
+        // sui telefoni i disegni escono a metà dal bordo; sui computer stanno nei margini
+        const span=mobile?24:Math.max(24,gutter-size-6);
+        let x=mobile? -size*.45 + r()*span : 8 + r()*span;
+        if(side) x=W-x-size;
+        const t=r();
+        if(t<.2){ // spolverata di cacao / farina / zucchero
+          const k=Object.keys(DUST)[(r()*3)|0];
+          layer.appendChild(dust(r,x+size/2,y+size/2,mobile?26:38,DUST[k],mobile?26:40));
+        } else if(t<.3){ // codette colorate
+          for(let i=0;i<4;i++){
+            const b=document.createElement("b");
+            b.style.cssText=`left:${x+r()*size}px;top:${y+r()*size}px;background:${SPRINK[(r()*SPRINK.length)|0]};transform:rotate(${r()*180}deg)`;
+            layer.appendChild(b);
+          }
+        } else {
+          const [id,c]=POOL[(r()*POOL.length)|0];
+          layer.appendChild(svg(id,c,x,y,size,(r()-.5)*70));
+          if(r()<.35) layer.appendChild(dust(r,x+size*.5,y+size*1.05,mobile?14:20,c==="chip"||id==="d-bean"?DUST.cacao:DUST.farina,12));
+        }
+      }
+    }
+    // due disegni ai lati di ogni titolo di sezione (solo schermi larghi)
+    {
+      const top0=document.documentElement.getBoundingClientRect().top;
+      const off=mobile? Math.min(150,W/2-34) : 300, sz=mobile?40:60;
+      document.querySelectorAll("#torte .section-title").forEach(t=>{
+        const b=t.getBoundingClientRect(), cy=b.top-top0+b.height/2, cx=W/2;
+        layer.appendChild(svg("d-whisk","ink",cx-off-sz+(mobile?20:0),cy-sz*.55,sz,-28));
+        layer.appendChild(dust(r,cx-off+(mobile?10:70),cy+16,mobile?18:30,DUST.farina,mobile?18:30));
+        layer.appendChild(svg("d-straw","pink",cx+off-(mobile?20:0),cy-sz*.5,sz*.95,18));
+        layer.appendChild(dust(r,cx+off-(mobile?8:50),cy+20,mobile?16:26,DUST.cacao,mobile?16:26));
+      });
+    }
+  }
+  let t; addEventListener("resize",()=>{ if(document.documentElement.clientWidth!==lastW){clearTimeout(t);t=setTimeout(draw,200)} });
+  if("ResizeObserver" in window){ let last=0; new ResizeObserver(()=>{ const h=$("main").offsetHeight; if(Math.abs(h-last)>40){last=h;clearTimeout(t);t=setTimeout(draw,150)} }).observe($("main")); }
+  return {draw};
 })();
 
 /* ---------- Logo mancante → scritta ---------- */
@@ -406,42 +470,6 @@ function waNumber(n){
   const img=$("#hero-logo");
   const swap=()=>{ const d=document.createElement("div");d.className="logo-fallback hero-logo";d.id="hero-logo";d.textContent="Ele Cake";img.replaceWith(d); };
   if(img.complete && !img.naturalWidth) swap(); else img.addEventListener("error",swap);
-})();
-
-/* ---------- INTRO ---------- */
-(function intro(){
-  const overlay=$("#intro"), gif=$("#intro-gif"), body=document.body;
-  let done=false;
-  const end=(animate=true)=>{
-    if(done) return; done=true;
-    const logo=$("#hero-logo");
-    window.scrollTo(0,0);
-    if(animate && gif.complete && gif.naturalWidth && logo && logo.tagName==="IMG"){
-      // la GIF si sposta e si ridimensiona facendo coincidere la scritta "Ele Cake"
-      const a=gif.getBoundingClientRect(), b=logo.getBoundingClientRect();
-      const s=(0.81*b.width)/(0.67*a.width);
-      const tx=b.left+0.515*b.width - a.left - s*0.505*a.width;
-      const ty=b.top +0.58 *b.height- a.top  - s*0.565*a.height;
-      gif.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
-      setTimeout(finish,950);
-    } else finish();
-  };
-  function finish(){
-    body.classList.remove("intro-active","intro-lock");
-    overlay.classList.add("fade");
-    setTimeout(()=>overlay.remove(),800);
-  }
-  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let seen=false; try{seen=sessionStorage.getItem("elecake-intro")==="1"}catch(e){}
-  if(reduced || (CONFIG.INTRO_ONCE_PER_SESSION && seen)){ overlay.remove(); body.classList.remove("intro-active","intro-lock"); return; }
-  try{sessionStorage.setItem("elecake-intro","1")}catch(e){}
-
-  gif.onload=()=>setTimeout(()=>end(true),CONFIG.INTRO_MS);
-  gif.onerror=()=>end(false);
-  gif.src=CONFIG.INTRO_GIF;                // la GIF riparte ad ogni ingresso
-  $("#skip").onclick=()=>end(true);
-  overlay.addEventListener("click",e=>{ if(e.target===overlay) end(true) });
-  setTimeout(()=>end(false),CONFIG.INTRO_MS+6000); // sicurezza
 })();
 
 /* ---------- Lightbox ---------- */
@@ -505,6 +533,7 @@ async function init(){
   }catch(e){ console.warn("Torte non caricate",e); $("#gallery-empty").hidden=false; }
 
   observeReveal();
+  Decor.draw();
 }
 
 /* ---------- Comparsa allo scroll ---------- */
