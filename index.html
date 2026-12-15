@@ -41,16 +41,12 @@ body{position:relative}
 img{max-width:100%;display:block}
 a{color:inherit}
 
-/* ---------- Decorazioni di pasticceria sullo sfondo ---------- */
+/* ---------- Decorazioni di pasticceria sullo sfondo (stile incisione) ---------- */
 #decor{position:absolute;left:0;top:0;width:100%;z-index:0;pointer-events:none;overflow:hidden}
 #decor svg{position:absolute;overflow:visible}
-.ln{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-#decor .ink{color:var(--ink);opacity:.26}
-#decor .pink{color:#d9808c;opacity:.5}
-#decor .gold{color:var(--accent-3);opacity:.6}
-#decor .chip{color:var(--ink);opacity:.42}
-#decor i{position:absolute;border-radius:50%}           /* granelli di cacao / farina / zucchero */
-#decor b{position:absolute;width:13px;height:4px;border-radius:4px;opacity:.6} /* codette */
+#decor i{position:absolute;border-radius:50%}   /* granelli: cacao, farina, zucchero */
+/* ornamento sotto i titoli */
+.ornament{display:block;width:210px;height:26px;margin:12px auto 0}
 .blob{position:absolute;pointer-events:none;z-index:0}
 .blob.b1{top:-90px;left:-120px;width:300px;color:var(--accent);opacity:.55}
 .blob.b2{bottom:-70px;right:-110px;width:260px;color:var(--accent);opacity:.4}
@@ -241,24 +237,145 @@ footer .logo-mini{width:70px;margin:0 auto 10px;opacity:.85}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <!-- fava di cacao -->
-    <symbol id="d-bean" viewBox="0 0 64 64"><g class="ln"><ellipse cx="32" cy="32" rx="14" ry="23"/><path d="M32 10c-7 13-7 31 0 44"/><path d="M22 22l5 2M20 30l6 1M21 38l6-1M24 46l4-2M40 20l3-2M43 28l2-1"/></g></symbol>
-    <!-- goccia di cioccolato (piena) -->
-    <symbol id="d-chip" viewBox="0 0 64 64"><path fill="currentColor" d="M32 8c3 9 17 22 17 33 0 9-8 14-17 14s-17-5-17-14C15 30 29 17 32 8z"/><path d="M24 40c1 4 4 7 8 7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".55"/></symbol>
-    <!-- zolletta di zucchero -->
-    <symbol id="d-cube" viewBox="0 0 64 64"><g class="ln"><path d="M32 10l20 10v24L32 54 12 44V20z"/><path d="M12 20l20 10 20-10M32 30v24"/></g><g fill="currentColor"><circle cx="22" cy="38" r="1"/><circle cx="25" cy="44" r="1"/><circle cx="20" cy="31" r="1"/><circle cx="40" cy="40" r="1"/><circle cx="44" cy="34" r="1"/><circle cx="31" cy="19" r="1"/><circle cx="37" cy="21" r="1"/><circle cx="26" cy="21" r="1"/></g></symbol>
-    <!-- frusta -->
-    <symbol id="d-whisk" viewBox="0 0 64 64"><g class="ln"><path d="M29 4h6v20h-6z"/><path d="M32 24c-14 8-15 30 0 36 15-6 14-28 0-36z"/><path d="M32 24c-7 9-7 28 0 36M32 24c7 9 7 28 0 36"/></g></symbol>
-    <!-- fragola -->
-    <symbol id="d-straw" viewBox="0 0 64 64"><g class="ln"><path d="M32 20c12-5 23 3 21 14-2 12-13 22-21 26-8-4-19-14-21-26-2-11 9-19 21-14z"/><path d="M32 20l-9-7M32 20l9-7M32 20V9M32 20l-13 0M32 20l13 0"/><path d="M24 30l1 2M32 29l0 2M40 30l-1 2M27 39l1 2M37 39l-1 2M32 48v2M22 36l1 1M42 36l-1 1"/></g></symbol>
-    <!-- ciliegie -->
-    <symbol id="d-cherry" viewBox="0 0 64 64"><g class="ln"><circle cx="21" cy="46" r="9"/><circle cx="43" cy="48" r="9"/><path d="M21 37c4-14 10-24 18-30M43 39C42 24 40 14 39 7M39 7c5-1 11 1 13 5-5 1-10 0-13-5z"/><path d="M17 43c1-2 3-3 5-3"/></g></symbol>
-    <!-- spiga di grano (farina) -->
-    <symbol id="d-wheat" viewBox="0 0 64 64"><g class="ln"><path d="M32 60V12"/><path d="M32 16c-6-2-8-8-6-12 5 2 7 7 6 12zM32 16c6-2 8-8 6-12-5 2-7 7-6 12z"/><path d="M32 27c-7-1-10-7-8-11 6 1 9 6 8 11zM32 27c7-1 10-7 8-11-6 1-9 6-8 11z"/><path d="M32 38c-7-1-10-7-8-11 6 1 9 6 8 11zM32 38c7-1 10-7 8-11-6 1-9 6-8 11z"/></g></symbol>
-    <!-- cupcake -->
-    <symbol id="d-cup" viewBox="0 0 64 64"><g class="ln"><path d="M17 34h30l-5 22H22z"/><path d="M25 34l2 22M32 34v22M39 34l-2 22"/><path d="M15 34c0-7 5-11 10-11 0-6 4-10 7-10s7 4 7 10c5 0 10 4 10 11"/><path d="M32 13c0-3 2-5 4-6"/></g></symbol>
-    <!-- baccello di vaniglia con fiore -->
-    <symbol id="d-vanilla" viewBox="0 0 64 64"><g class="ln"><path d="M8 54C22 40 38 24 56 10"/><path d="M11 57C25 43 41 27 58 13"/><path d="M20 20l4-8 4 8-8-3h8z"/><circle cx="24" cy="16" r="1.5"/></g></symbol>
+    <!-- tratteggi da incisione -->
+    <pattern id="hI1" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="3.2" stroke="#4e231c" stroke-width=".7"/></pattern>
+    <pattern id="hI2" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(-42)"><line x1="0" y1="0" x2="0" y2="3.2" stroke="#4e231c" stroke-width=".7"/></pattern>
+    <pattern id="hI3" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(10)"><line x1="0" y1="0" x2="0" y2="2.2" stroke="#4e231c" stroke-width=".7"/></pattern>
+    <pattern id="hR1" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="3" stroke="#c76b78" stroke-width=".7"/></pattern>
+    <pattern id="hR2" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><line x1="0" y1="0" x2="0" y2="3" stroke="#c76b78" stroke-width=".6"/></pattern>
+    <pattern id="hG1" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="3" stroke="#b8913f" stroke-width=".6"/></pattern>
+
+    <!-- CABOSSIDE DI CACAO aperta, con fave -->
+    <symbol id="d-pod" viewBox="0 0 220 220">
+      <g fill="none" stroke="#4e231c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M28 118C36 70 92 30 150 36c32 4 48 26 42 50-8 36-62 74-114 76-32 1-54-16-50-44z"/>
+        <path d="M150 36c-46 8-96 40-118 74M192 86c-40 6-108 36-150 64" stroke-width="1"/>
+        <path d="M38 104c18-30 60-58 106-64M44 120c24-32 76-60 136-60M56 138c30-28 84-52 134-60M76 154c32-20 78-40 108-52" stroke-width=".9" opacity=".85"/>
+        <path d="M28 118c-9 3-15 9-18 18 7 3 15-1 21-8M18 128l-6 2" />
+        <path d="M150 36c4-6 10-10 18-10" />
+        <path fill="url(#hI1)" stroke="none" d="M70 160c56 0 116-40 122-74 2-12 0-20-6-28-2 34-60 78-116 102z"/>
+        <path fill="url(#hI2)" stroke="none" d="M112 146c36-14 68-38 78-62-6 30-44 54-78 62z"/>
+        <path fill="url(#hI2)" stroke="none" d="M28 118c-2 14 4 26 16 34-6-10-10-22-8-36z"/>
+      </g>
+      <g fill="none" stroke="#4e231c" stroke-width="1.2">
+        <g transform="translate(60 182) rotate(-18)"><path d="M-17 0c0-6 8-10 17-10s17 4 17 10-8 10-17 10-17-4-17-10z"/><path d="M-16 0c10 3 22 3 32 0"/><path fill="url(#hI3)" stroke="none" d="M-15 3c9 4 21 4 30 0-1 5-7 7-15 7s-14-2-15-7z"/><path fill="url(#hI1)" stroke="none" d="M2-9c8 1 14 4 14 9-6 1-10-4-14-9z"/></g>
+        <g transform="translate(104 196) rotate(14)"><path d="M-16 0c0-6 8-9 16-9s16 3 16 9-8 9-16 9-16-3-16-9z"/><path d="M-15 0c10 3 20 3 30 0"/><path fill="url(#hI3)" stroke="none" d="M-14 3c9 4 19 4 28 0-1 4-7 6-14 6s-13-2-14-6z"/></g>
+        <g transform="translate(22 164) rotate(68)"><path d="M-14 0c0-5 6-8 14-8s14 3 14 8-6 8-14 8-14-3-14-8z"/><path d="M-13 0c8 2 18 2 26 0"/><path fill="url(#hI3)" stroke="none" d="M-12 2c8 4 16 4 24 0-1 4-6 6-12 6s-11-2-12-6z"/></g>
+      </g>
+    </symbol>
+
+    <!-- SCAGLIE DI CIOCCOLATO (tavoletta spezzata) -->
+    <symbol id="d-bar" viewBox="0 0 220 220">
+      <g stroke="#4e231c" stroke-width="1.4" stroke-linejoin="round" fill="none">
+        <!-- pezzo grande -->
+        <path d="M40 70l90-30 34 92-92 34z"/>
+        <path d="M40 70l-6 10 34 92 4-6z" fill="url(#hI2)"/>
+        <path d="M72 166l92-34-4 8-88 32z" fill="url(#hI1)"/>
+        <path d="M70 60l34 92M100 50l34 92M51 101l92-34M62 132l92-34"/>
+        <path d="M74 64l4 12 26-9-4-12zM104 54l4 12 26-9-4-12z" fill="url(#hI3)" stroke="none"/>
+        <!-- frammento -->
+        <path d="M150 170l30-14 14 30-34 10z"/>
+        <path d="M160 196l34-10-2 6-32 9z" fill="url(#hI1)"/>
+        <path d="M150 170l-3 5 13 27 2-6z" fill="url(#hI2)"/>
+        <!-- briciole -->
+        <path d="M30 186l6-3 3 6-7 2zM186 60l5-2 2 5-6 1zM120 200l4-2 2 4-5 1z" fill="url(#hI3)"/>
+      </g>
+    </symbol>
+
+    <!-- FRAGOLA incisa con foglie -->
+    <symbol id="d-straw" viewBox="0 0 220 220">
+      <g stroke="#c76b78" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M110 62c38-12 74 10 66 50-6 34-40 68-66 84-26-16-60-50-66-84-8-40 28-62 66-50z"/>
+        <path fill="url(#hR1)" stroke="none" d="M138 68c30 8 44 30 38 44-6 34-40 68-66 84 30-30 48-82 28-128z"/>
+        <path fill="url(#hR2)" stroke="none" d="M164 120c-10 26-32 52-54 76 26-16 50-44 54-76z"/>
+        <path fill="url(#hR2)" stroke="none" d="M46 110c4 22 22 46 44 66-20-20-34-44-36-70z" opacity=".7"/>
+        <path d="M60 100c6 28 26 56 50 74" stroke-width=".7" opacity=".7"/>
+      </g>
+      <!-- semi -->
+      <g fill="#c76b78" stroke="none">
+        <g id="seed"><path d="M0-3c2 0 2.4 3 0 5-2.4-2-2-5 0-5z"/></g>
+        <use href="#seed" x="84" y="94"/><use href="#seed" x="104" y="86"/><use href="#seed" x="126" y="88"/><use href="#seed" x="148" y="98"/>
+        <use href="#seed" x="74" y="114"/><use href="#seed" x="96" y="110"/><use href="#seed" x="118" y="108"/><use href="#seed" x="140" y="114"/><use href="#seed" x="160" y="118"/>
+        <use href="#seed" x="84" y="134"/><use href="#seed" x="106" y="130"/><use href="#seed" x="128" y="132"/><use href="#seed" x="148" y="138"/>
+        <use href="#seed" x="94" y="154"/><use href="#seed" x="116" y="152"/><use href="#seed" x="136" y="156"/>
+        <use href="#seed" x="106" y="172"/><use href="#seed" x="124" y="172"/>
+      </g>
+      <g fill="none" stroke="#c76b78" stroke-width=".7"><path d="M80 94c2-2 6-2 8 0M100 86c2-2 6-2 8 0M122 88c2-2 6-2 8 0M70 114c2-2 6-2 8 0M92 110c2-2 6-2 8 0M114 108c2-2 6-2 8 0M80 134c2-2 6-2 8 0M102 130c2-2 6-2 8 0M90 154c2-2 6-2 8 0"/></g>
+      <g stroke="#4e231c" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M110 64C96 50 76 48 60 56c14 2 30 8 50 8z"/>
+        <path d="M110 64c14-14 34-16 50-8-14 2-30 8-50 8z"/>
+        <path d="M110 64c-12-6-18-16-20-28 12 8 18 18 20 28z"/>
+        <path d="M110 64c12-6 20-16 22-28-12 8-20 18-22 28z"/>
+        <path d="M110 64c-2-12 0-24 8-32 2 12 0 24-8 32z"/>
+        <path d="M66 56c14 0 30 4 44 8M154 56c-14 0-30 4-44 8M94 40c6 8 12 16 16 24M128 40c-6 8-12 16-18 24" stroke-width=".7"/>
+        <path fill="url(#hI1)" stroke="none" d="M110 64c14-14 34-16 50-8-12 0-30 6-50 8zM110 64c12-6 20-16 22-28-8 10-14 20-22 28z"/>
+        <path d="M118 32c4-10 12-18 22-22" />
+      </g>
+    </symbol>
+
+    <!-- VANIGLIA: baccelli e fiore -->
+    <symbol id="d-vanilla" viewBox="0 0 220 220">
+      <g stroke="#4e231c" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 200C60 170 110 120 150 70c14-18 30-34 50-44"/>
+        <path d="M27 204C67 174 116 124 156 74c14-18 30-32 48-42"/>
+        <path d="M20 200c2 3 4 4 7 4M200 26c3 1 4 3 4 6"/>
+        <path fill="url(#hI1)" stroke="none" d="M24 203C64 173 113 122 153 72c14-18 30-33 49-43l2 3C186 42 170 56 156 74 116 124 67 174 27 204z"/>
+        <path d="M44 182c12-10 24-20 34-32M90 136c10-10 20-22 30-34M130 92c8-10 16-20 26-30" stroke-width=".6"/>
+        <path d="M40 214C76 182 118 140 150 100c12-14 26-28 42-38"/>
+        <path d="M46 217C82 186 124 144 156 104c12-14 24-26 40-36"/>
+        <path fill="url(#hI2)" stroke="none" d="M43 216C79 184 121 142 153 102c12-14 25-27 41-37l2 3C180 78 168 90 156 104 124 144 82 186 46 217z"/>
+        <path d="M70 186c10-8 20-18 30-28M118 140c8-8 16-18 24-26" stroke-width=".6"/>
+      </g>
+      <g stroke="#b8913f" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(72 74) rotate(-10)">
+        <path d="M0 0C-10-16-10-34 0-46 8-32 8-14 0 0z"/><path d="M-2-40c0 12 0 26 2 40" stroke-width=".6"/>
+        <path d="M0 0C16-10 34-10 46 0 32 6 14 6 0 0z"/><path d="M40 0c-12 0-26 0-40 0" stroke-width=".6"/>
+        <path d="M0 0C-18 2-32 12-38 26-22 24-8 14 0 0z"/>
+        <path d="M0 0C10 14 10 30 2 42-6 28-6 14 0 0z"/>
+        <path d="M0 0C-14-10-30-12-42-6-30 2-14 4 0 0z"/>
+        <path d="M0 0c6 4 16 6 24 2-4 10-16 14-24 6z" fill="url(#hG1)"/>
+        <path d="M0 0c4-2 8-2 10 2"/>
+        <path fill="url(#hG1)" stroke="none" d="M0 0C8-32 8-14 0 0zM0 0C16-10 34-10 46 0 34 2 16 2 0 0z"/>
+      </g>
+      <g fill="none" stroke="#4e231c" stroke-width="1.1" stroke-linecap="round"><path d="M80 116c14-6 26-16 34-30 4-8 10-12 18-12"/><path d="M96 108c4 4 10 4 14 0" stroke-width=".8"/></g>
+    </symbol>
+
+    <!-- RICCIOLI DI CIOCCOLATO -->
+    <symbol id="d-curls" viewBox="0 0 220 220">
+      <g stroke="#4e231c" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="translate(60 80) rotate(-25)">
+          <path d="M0 0h90"/><path d="M0 18h90"/>
+          <ellipse cx="0" cy="9" rx="5" ry="9"/><path d="M0 4c2 2 2 8 0 10"/>
+          <path d="M90 0c6 0 6 18 0 18"/>
+          <path fill="url(#hI1)" stroke="none" d="M0 10h90c4 0 5 4 3 8H0z"/>
+          <path d="M20 0c-4 6-4 12 0 18M50 0c-4 6-4 12 0 18" stroke-width=".7"/>
+        </g>
+        <g transform="translate(80 140) rotate(12)">
+          <path d="M0 0h70"/><path d="M0 14h70"/>
+          <ellipse cx="0" cy="7" rx="4" ry="7"/><path d="M70 0c5 0 5 14 0 14"/>
+          <path fill="url(#hI2)" stroke="none" d="M0 8h70c3 0 4 3 2 6H0z"/>
+        </g>
+        <g transform="translate(40 170) rotate(-50)">
+          <path d="M0 0h50"/><path d="M0 11h50"/>
+          <ellipse cx="0" cy="5.5" rx="3" ry="5.5"/><path d="M50 0c4 0 4 11 0 11"/>
+          <path fill="url(#hI1)" stroke="none" d="M0 6h50c3 0 3 3 2 5H0z"/>
+        </g>
+        <path d="M160 60c8-4 14 2 10 8s-12 4-10-2M170 180c6-3 10 1 8 5s-9 3-7-1" stroke-width="1"/>
+      </g>
+    </symbol>
+
+    <!-- FRUSTA incisa -->
+    <symbol id="d-whisk" viewBox="0 0 220 220">
+      <g stroke="#4e231c" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-35 110 110)">
+        <path d="M102 6h16v62h-16z"/>
+        <path fill="url(#hI1)" stroke="none" d="M111 6h7v62h-7z"/>
+        <path d="M100 68h20v8h-20z"/>
+        <path d="M110 76c-40 22-44 90 0 128 44-38 40-106 0-128z"/>
+        <path d="M110 76c-24 24-26 88 0 128 26-40 24-104 0-128z"/>
+        <path d="M110 76c-8 30-8 90 0 128 8-38 8-98 0-128z"/>
+        <path d="M110 76v128" stroke-width=".8"/>
+        <path d="M104 90c-30 30-24 80 6 110" stroke-width=".6" opacity=".7"/>
+      </g>
+    </symbol>
   </defs>
 </svg>
 
@@ -286,6 +403,16 @@ footer .logo-mini{width:70px;margin:0 auto 10px;opacity:.85}
     <div class="section-title reveal">
       <small>le mie creazioni</small>
       <h2>Le Torte</h2>
+      <svg class="ornament" viewBox="0 0 210 26" fill="none" aria-hidden="true">
+        <path d="M6 13H78M132 13H204" stroke="#d9b25f" stroke-width="1"/>
+        <path d="M70 13c4-3 6-3 8 0M140 13c-4 3-6 3-8 0" stroke="#d9b25f" stroke-width="1"/>
+        <circle cx="4" cy="13" r="1.6" fill="#d9b25f"/><circle cx="206" cy="13" r="1.6" fill="#d9b25f"/>
+        <g transform="translate(105 13) rotate(-8)" stroke="#4e231c" stroke-width="1.1">
+          <path d="M-20 0c0-7 9-11 20-11s20 4 20 11-9 11-20 11-20-4-20-11z"/>
+          <path d="M-19 0c12 3 26 3 38 0"/>
+          <path fill="url(#hI3)" stroke="none" d="M-18 3c11 5 25 5 36 0-1 5-8 8-18 8s-17-3-18-8z"/>
+        </g>
+      </svg>
     </div>
     <div class="gallery" id="gallery"></div>
     <p class="empty" id="gallery-empty" hidden>Nuove creazioni in arrivo… 🍰</p>
@@ -378,86 +505,65 @@ function waNumber(n){
   return d;
 }
 
-/* ---------- Decorazioni di pasticceria ---------- */
+/* ---------- Decorazioni di pasticceria (illustrazioni incise) ---------- */
 const Decor=(function(){
   const layer=$("#decor");
-  const ITEMS=[ // [simbolo, classe colore, peso]
-    ["d-bean","ink",3],["d-chip","chip",4],["d-cube","ink",3],["d-whisk","ink",2],
-    ["d-straw","pink",3],["d-cherry","pink",2],["d-wheat","gold",2],["d-cup","ink",2],["d-vanilla","gold",2]
-  ];
-  const POOL=ITEMS.flatMap(([id,c,w])=>Array(w).fill([id,c]));
-  const DUST={cacao:"#6b3a2a",farina:"#d8c7ae",zucchero:"#e3c98a"};
-  const SPRINK=["#e8a0a8","#d9b25f","#f2b8c4","#8b4a3a","#e9d3a8"];
+  const ART=["d-pod","d-straw","d-bar","d-vanilla","d-curls","d-whisk"];
+  const DUST={cacao:"#5a2e22",farina:"#c9b391",zucchero:"#d9b25f"};
   let lastW=0;
-
   function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-
-  function svg(id,cls,x,y,size,rot){
+  function art(id,x,y,size,rot,op){
     const e=document.createElementNS("http://www.w3.org/2000/svg","svg");
-    e.setAttribute("class",cls); e.setAttribute("width",size); e.setAttribute("height",size);
-    e.style.left=x+"px"; e.style.top=y+"px"; e.style.transform=`rotate(${rot}deg)`;
+    e.setAttribute("width",size); e.setAttribute("height",size);
+    e.style.cssText=`left:${x}px;top:${y}px;transform:rotate(${rot}deg);opacity:${op}`;
     const u=document.createElementNS("http://www.w3.org/2000/svg","use");
     u.setAttribute("href","#"+id); e.appendChild(u); return e;
   }
-  function dust(r,x,y,radius,color,n){ // spolverata: granelli concentrati al centro
+  // spolverata naturale: densa al centro, che sfuma ai bordi, granelli di misura diversa
+  function dust(r,cx,cy,rx,ry,color,n,maxOp){
     const f=document.createDocumentFragment();
     for(let i=0;i<n;i++){
-      const a=r()*Math.PI*2, d=Math.pow(r(),1.6)*radius, s=1+r()*2.6;
+      const u=r()+r()+r()-1.5, v=r()+r()+r()-1.5;          // ≈ gaussiana
+      const x=cx+u*rx, y=cy+v*ry, d=Math.hypot(u,v);
+      const s=.6+Math.pow(r(),2.2)*2.4;
       const g=document.createElement("i");
-      g.style.cssText=`left:${x+Math.cos(a)*d}px;top:${y+Math.sin(a)*d*.75}px;width:${s}px;height:${s}px;background:${color};opacity:${.25+r()*.45}`;
+      g.style.cssText=`left:${x}px;top:${y}px;width:${s}px;height:${s}px;background:${color};opacity:${(maxOp*(1-d/1.6)*(.4+r()*.6)).toFixed(2)}`;
       f.appendChild(g);
     }
     return f;
   }
-
   function draw(){
     const W=document.documentElement.clientWidth;
     lastW=W; layer.innerHTML=""; layer.style.height="0px";
     const H=document.documentElement.scrollHeight;
     layer.style.height=H+"px";
-    const r=rng(42);
-    const hero=$("#hero"), start=(hero?hero.offsetHeight:0)+30, end=H-40;
+    const r=rng(7);
+    const hero=$("#hero"), start=(hero?hero.offsetHeight:0)+40, end=H-120;
     const mobile=W<600;
+    const step=mobile?520:400;
     const content=Math.min(W-44,1100), gutter=Math.max(0,(W-content)/2);
-    const step=mobile?150:112;
-    const sizeMin=mobile?32:40, sizeMax=mobile?46:62;
-
-    for(let y=start; y<end; y+=step*(.75+r()*.5)){
-      for(const side of [0,1]){
-        if(r()<(mobile?.22:.08)) continue;
-        const size=sizeMin+r()*(sizeMax-sizeMin);
-        // sui telefoni i disegni escono a metà dal bordo; sui computer stanno nei margini
-        const span=mobile?24:Math.max(24,gutter-size-6);
-        let x=mobile? -size*.45 + r()*span : 8 + r()*span;
-        if(side) x=W-x-size;
-        const t=r();
-        if(t<.2){ // spolverata di cacao / farina / zucchero
-          const k=Object.keys(DUST)[(r()*3)|0];
-          layer.appendChild(dust(r,x+size/2,y+size/2,mobile?26:38,DUST[k],mobile?26:40));
-        } else if(t<.3){ // codette colorate
-          for(let i=0;i<4;i++){
-            const b=document.createElement("b");
-            b.style.cssText=`left:${x+r()*size}px;top:${y+r()*size}px;background:${SPRINK[(r()*SPRINK.length)|0]};transform:rotate(${r()*180}deg)`;
-            layer.appendChild(b);
-          }
-        } else {
-          const [id,c]=POOL[(r()*POOL.length)|0];
-          layer.appendChild(svg(id,c,x,y,size,(r()-.5)*70));
-          if(r()<.35) layer.appendChild(dust(r,x+size*.5,y+size*1.05,mobile?14:20,c==="chip"||id==="d-bean"?DUST.cacao:DUST.farina,12));
-        }
-      }
-    }
-    // due disegni ai lati di ogni titolo di sezione (solo schermi larghi)
-    {
-      const top0=document.documentElement.getBoundingClientRect().top;
-      const off=mobile? Math.min(150,W/2-34) : 300, sz=mobile?40:60;
-      document.querySelectorAll("#torte .section-title").forEach(t=>{
-        const b=t.getBoundingClientRect(), cy=b.top-top0+b.height/2, cx=W/2;
-        layer.appendChild(svg("d-whisk","ink",cx-off-sz+(mobile?20:0),cy-sz*.55,sz,-28));
-        layer.appendChild(dust(r,cx-off+(mobile?10:70),cy+16,mobile?18:30,DUST.farina,mobile?18:30));
-        layer.appendChild(svg("d-straw","pink",cx+off-(mobile?20:0),cy-sz*.5,sz*.95,18));
-        layer.appendChild(dust(r,cx+off-(mobile?8:50),cy+20,mobile?16:26,DUST.cacao,mobile?16:26));
-      });
+    // zone da evitare: la fascia dei contatti (ha già il suo sfondo)
+    const top0=document.documentElement.getBoundingClientRect().top;
+    const band=$(".contact").getBoundingClientRect();
+    const bandTop=band.top-top0, bandBot=band.bottom-top0;
+    let side=0, k=0;
+    for(let y=start; y<end; y+=step*(.85+r()*.3)){
+      const size=mobile? 150+r()*30 : Math.min(260, Math.max(170, gutter*1.6)) * (.9+r()*.2);
+      if(y+size>bandTop-20 && y<bandBot+20){ y=bandBot+40-step*.85; continue; }
+      const id=ART[k%ART.length]; k++;
+      // sui computer il disegno resta nel margine (entra al massimo di poco sotto le foto)
+      const out=mobile? .52 : Math.min(.45, Math.max(.08, (size-(gutter+24))/size));
+      let x=-size*out; if(side) x=W-size*(1-out);
+      const rot=(side?1:-1)*(8+r()*22);
+      layer.appendChild(art(id,x,y,size,rot,mobile?.32:.5));
+      // spolverata sul lato esterno, sopra o sotto il disegno
+      const kind=["cacao","farina","cacao","zucchero"][(r()*4)|0];
+      const below=r()<.6;
+      const cx= side? W-Math.max(30,gutter*.45) : Math.max(30,gutter*.45);
+      const cy= below? y+size+(mobile?10:24) : y-(mobile?10:24);
+      if(!(cy>bandTop-40 && cy<bandBot+40) && (!mobile || r()<.6))
+        layer.appendChild(dust(r,cx,cy,mobile?26:Math.max(34,gutter*.4),mobile?16:30,DUST[kind],mobile?90:220,kind==="zucchero"?.8:.55));
+      side^=1;
     }
   }
   let t; addEventListener("resize",()=>{ if(document.documentElement.clientWidth!==lastW){clearTimeout(t);t=setTimeout(draw,200)} });
